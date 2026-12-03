@@ -1,0 +1,8 @@
+{
+  "id": "amble-notebooks",
+  "name": "Amble Notebooks",
+  "category": "addon",
+  "description": "Write local Markdown notes and reference them from Amble agents.",
+  "icon": "assets/icon.png",
+  "requirements": { "paseo": ">=0.11.2 <1.0.0", "lyre": ">=0.2.0 <1.0.0 || 0.2.0-test" }
+}

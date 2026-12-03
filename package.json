@@ -1,0 +1,28 @@
+{
+  "name": "@amble/notebooks",
+  "version": "0.1.0-preview.1",
+  "private": true,
+  "description": "Local Markdown notes to write, organize and reference from Amble agents.",
+  "license": "Apache-2.0",
+  "files": [
+    "paseo-plugin.json",
+    "index.client.tsx",
+    "index.server.ts",
+    "client",
+    "server",
+    "shared",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "LICENSE-APACHE-2.0",
+    "licenses",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "peerDependencies": {
+    "@lyre/plugin": ">=0.11.2 <0.12.0",
+    "react": ">=19 <20",
+    "react-native": ">=0.81 <0.84",
+    "zod": "^4.0.0"
+  }
+}
