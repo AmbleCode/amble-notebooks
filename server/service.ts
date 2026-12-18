@@ -38,7 +38,9 @@ export function createService(store: NoteStore, now = () => new Date().toISOStri
         throw new Error("NOTEBOOKS_SCOPE_DENIED: Workspace access changed.");
       return result;
     });
-    tail = task.catch(() => {});
+    tail = task.catch(() => {
+      return undefined;
+    });
     return task;
   }
   const find = (notes: Note[], id: string, deleted = false) => {
@@ -140,7 +142,9 @@ export function createService(store: NoteStore, now = () => new Date().toISOStri
     },
     dispose() {
       stopped = true;
-      return tail.then(() => {});
+      return tail.then(() => {
+        return undefined;
+      });
     },
   };
 }

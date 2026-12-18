@@ -35,7 +35,7 @@ export default function contribute(client: PluginClientContext) {
     client.addAttachmentSource(noteAttachments),
   ];
   return async () => {
-    for (const remove of cleanup.reverse()) await remove();
+    for (const remove of cleanup.toReversed()) await remove();
     await clearModels();
   };
 }

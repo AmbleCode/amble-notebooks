@@ -85,7 +85,7 @@ const model = createModel({
       );
     const next = { ...note, revision: note.revision + 1, updatedAt: new Date().toISOString() };
     notes.splice(
-      notes.findIndex((n) => n.id === note.id),
+      notes.findIndex((entry) => entry.id === note.id),
       1,
       next,
     );
@@ -94,7 +94,7 @@ const model = createModel({
   trash: async (note) => {
     const n = { ...note, revision: note.revision + 1, deletedAt: stamp };
     notes.splice(
-      notes.findIndex((n) => n.id === note.id),
+      notes.findIndex((entry) => entry.id === note.id),
       1,
       n,
     );
@@ -102,12 +102,12 @@ const model = createModel({
   },
   restore: async (note) => {
     const n = {
-      ...notes.find((n) => n.id === note.id)!,
+      ...notes.find((entry) => entry.id === note.id)!,
       deletedAt: null,
       revision: note.revision + 1,
     };
     notes.splice(
-      notes.findIndex((n) => n.id === note.id),
+      notes.findIndex((entry) => entry.id === note.id),
       1,
       n,
     );

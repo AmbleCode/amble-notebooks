@@ -44,7 +44,7 @@ export function summary(note: Note): NoteSummary {
   return {
     ...meta,
     preview: markdown
-      .replace(/[#*`>\[\]]/g, "")
+      .replace(/[#*`>[\]]/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 180),

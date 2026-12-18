@@ -1,12 +1,12 @@
 import type { Note, Snapshot } from "../shared/notes";
 import { summary } from "../shared/notes";
 
-export type Draft = {
+export interface Draft {
   note: Note;
   saved: Note;
   status: "saved" | "pending" | "saving" | "error";
   error: string | null;
-};
+}
 export interface NotebookApi {
   snapshot(): Promise<Snapshot>;
   read(id: string): Promise<Note>;

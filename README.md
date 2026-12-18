@@ -1,4 +1,4 @@
-# Amble (formerly Amble) Notebooks
+# Amble Notebooks
 
 A local notebook for thoughts, plans and reference material you want your Amble agents to read.
 
