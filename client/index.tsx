@@ -4,7 +4,7 @@ import {
   useWorkspace,
   type PluginWorkspacePanelProps,
   type PluginScreenProps,
-} from "@lyre/plugin/client";
+} from "@amble/plugin/client";
 import { Text, View, useWindowDimensions } from "react-native";
 import * as a from "../shared/actions";
 import { createModel, type NotebookModel } from "./model";

@@ -1,4 +1,4 @@
-import type { PluginClientContext } from "@lyre/plugin/client";
+import type { PluginClientContext } from "@amble/plugin/client";
 import { NotebookPanel, NotebookScreen, clearModels } from "./client/index";
 import { noteAttachments } from "./shared/actions";
 

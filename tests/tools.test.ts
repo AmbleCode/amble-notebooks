@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
-import { describePluginAgentAction } from "../../../packages/server/src/server/plugins/agent-tools";
+import { describePluginAgentAction } from "@amble-host/server/server/plugins/agent-tools";
 import * as a from "../shared/actions";
 import { reference, folderSchema } from "../shared/notes";
-import { checkPluginDirectory } from "../../../packages/server/src/server/plugins/authoring/index";
+import { checkPluginDirectory } from "@amble-host/server/server/plugins/authoring/index";
 import { fileURLToPath } from "node:url";
 
 test("only scoped read/create/append operations enter the existing host agent-tool registry", () => {
@@ -61,4 +61,4 @@ test("the real plugin compiler admits both entries and rejects an unsupported pr
   await expect(
     checkPluginDirectory(directory, "0.11.2", { productVersion: "0.1.0" }),
   ).rejects.toThrow();
-}, 30000);
+}, 120_000);

@@ -1,5 +1,5 @@
-import type { PluginTheme } from "@lyre/plugin";
-import { Modal, TextInput, copyText, ScrollView } from "@lyre/plugin/client/react-native";
+import type { PluginTheme } from "@amble/plugin";
+import { Modal, TextInput, copyText, ScrollView } from "@amble/plugin/client/react-native";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Text, View, type TextInput as NativeInput } from "react-native";
 import { type NotebookModel, message, relativeDate, visibleNotes } from "./model";

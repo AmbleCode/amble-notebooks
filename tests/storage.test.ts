@@ -4,7 +4,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { createStore } from "../server/store";
 import { createService } from "../server/service";
-import type { PluginHandlerContext } from "@lyre/plugin/server";
+import type { PluginHandlerContext } from "@amble/plugin/server";
 
 let root: string;
 const scope = { workspaceId: "workspace-a", projectId: "project-a" };

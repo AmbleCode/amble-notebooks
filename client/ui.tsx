@@ -1,5 +1,5 @@
-import type { PluginTheme } from "@lyre/plugin";
-import { Icon } from "@lyre/plugin/client/react-native";
+import type { PluginTheme } from "@amble/plugin";
+import { Icon } from "@amble/plugin/client/react-native";
 import { Pressable, Text, StyleSheet, View } from "react-native";
 import type { ReactNode } from "react";
 

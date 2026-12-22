@@ -1,7 +1,7 @@
 import { Lexer, type Token, type Tokens } from "./vendor/marked.esm.js";
 import { useMemo, type ReactNode } from "react";
 import { Text, View } from "react-native";
-import type { PluginTheme } from "@lyre/plugin";
+import type { PluginTheme } from "@amble/plugin";
 import { Button, type Styles } from "./ui";
 import { toggleChecklist } from "./format";
 

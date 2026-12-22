@@ -1,4 +1,4 @@
-import type { PluginServerContext } from "@lyre/plugin/server";
+import type { PluginServerContext } from "@amble/plugin/server";
 import { createService, createStore } from "./server/index";
 import * as a from "./shared/actions";
 import { reference } from "./shared/notes";

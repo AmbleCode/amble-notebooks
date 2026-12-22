@@ -20,7 +20,7 @@ const checks = [
     "shared",
     "tests",
     "package.json",
-    "paseo-plugin.json",
+    "amble-plugin.json",
     "tsconfig.json",
     "vitest.config.ts",
   ],
@@ -67,7 +67,7 @@ for (const [name, ...args] of checks) {
   if (result.status !== 0) process.exitCode = 1;
 }
 for (const file of [
-  "paseo-plugin.json",
+  "amble-plugin.json",
   "package.json",
   "index.client.tsx",
   "index.server.ts",
