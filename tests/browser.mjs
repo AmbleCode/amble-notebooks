@@ -34,7 +34,7 @@ try {
     minify: true,
     alias: {
       "react-native": "react-native-web",
-      "@lyre/plugin/client/react-native": path.join(directory, "tests/browser-host.tsx"),
+      "@amble/plugin/client/react-native": path.join(directory, "tests/browser-host.tsx"),
       "@": path.join(app, "packages/app/src"),
     },
     define: { "process.env.NODE_ENV": '"production"', __DEV__: "false" },

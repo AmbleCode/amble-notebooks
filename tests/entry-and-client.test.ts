@@ -198,7 +198,7 @@ describe("client helpers", () => {
 });
 
 describe("package and manifest", () => {
-  const manifest = readJson("paseo-plugin.json");
+  const manifest = readJson("amble-plugin.json");
   const pkg = readJson("package.json");
   it("manifest is complete and its icon ships", () => {
     expect(manifest).toMatchObject({
@@ -211,7 +211,7 @@ describe("package and manifest", () => {
   });
   it("package ships both entries, both licences and the third-party notice", () => {
     for (const file of [
-      "paseo-plugin.json",
+      "amble-plugin.json",
       "index.client.tsx",
       "index.server.ts",
       "LICENSE",

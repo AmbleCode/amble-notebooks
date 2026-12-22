@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { PluginHandlerContext } from "@lyre/plugin/server";
+import type { PluginHandlerContext } from "@amble/plugin/server";
 import type { NoteStore } from "./store";
 import {
   summary,

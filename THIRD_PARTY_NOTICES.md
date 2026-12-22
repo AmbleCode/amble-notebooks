@@ -12,7 +12,7 @@ The editor reuses the host's React Native TextInput (MIT), public Amble plugin U
 
 Marked has no runtime dependencies. It is already present in the application lockfile. Only its token lexer is used; rendered HTML is never inserted.
 
-Host peer dependencies: @lyre/plugin 0.11.2 (Apache-2.0; LICENSE-APACHE-2.0), React 19 and React Native (MIT), Zod 4 (MIT). They remain supplied by the existing host, not bundled copies. Development verification uses the repository's existing TypeScript (Apache-2.0), Vitest/Vite/esbuild (MIT), Playwright (Apache-2.0), React DOM/React Native Web/lucide-react (MIT). The fixture also imports Amble's actual theme module; none of the fixture ships.
+Host peer dependencies: @amble/plugin 0.11.2 (Apache-2.0; LICENSE-APACHE-2.0), React 19 and React Native (MIT), Zod 4 (MIT). They remain supplied by the existing host, not bundled copies. Development verification uses the repository's existing TypeScript (Apache-2.0), Vitest/Vite/esbuild (MIT), Playwright (Apache-2.0), React DOM/React Native Web/lucide-react (MIT). The fixture also imports Amble's actual theme module; none of the fixture ships.
 
 ## Research and selection, November 5, 2026
 

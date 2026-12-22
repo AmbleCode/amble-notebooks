@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { PluginHandlerContext } from "@lyre/plugin/server";
+import type { PluginHandlerContext } from "@amble/plugin/server";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { createService } from "../server/service";
 import { createStore } from "../server/store";

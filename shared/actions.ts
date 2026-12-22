@@ -2,7 +2,7 @@ import {
   defineRpc,
   defineAttachmentSource,
   PluginAttachmentSearchPayloadSchema,
-} from "@lyre/plugin";
+} from "@amble/plugin";
 import { z } from "zod";
 import {
   scopeSchema,
