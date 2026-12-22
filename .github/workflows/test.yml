@@ -47,13 +47,14 @@ jobs:
       - name: Build the packages the compiler check loads
         working-directory: amble/app
         # The plugin compiler runs in a separate Node process, so it reads the built
-        # protocol and plugin packages. Every other host import is resolved from source by vitest.
+        # protocol, client and plugin packages. Every other host import is resolved from source by vitest.
         env:
           NODE_OPTIONS: '--max-old-space-size=6144'
         run: |
           set -euo pipefail
           npm run postinstall
           npm run build:protocol
+          npm run build:client
           npm run build:plugin
       - name: Link the host packages and run the tests
         working-directory: addon
