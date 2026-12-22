@@ -44,16 +44,17 @@ jobs:
           set -euo pipefail
           npm install --global npm@11.18.0 --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund
-      - name: Build the protocol package the compiler check loads
+      - name: Build the packages the compiler check loads
         working-directory: amble/app
         # The plugin compiler runs in a separate Node process, so it reads the built
-        # protocol package. Every other host import is resolved from source by vitest.
+        # protocol and plugin packages. Every other host import is resolved from source by vitest.
         env:
           NODE_OPTIONS: '--max-old-space-size=6144'
         run: |
           set -euo pipefail
           npm run postinstall
           npm run build:protocol
+          npm run build:plugin
       - name: Link the host packages and run the tests
         working-directory: addon
         run: |
