@@ -7,7 +7,10 @@ import { Button, Empty, NoteRow, styles } from "./ui";
 import { Markdown } from "./markdown";
 import { formatMarkdown, type Format } from "./format";
 import { shortcuts } from "./web";
+import { SourcesPanes } from "./sources-view";
+import type { SourceModel } from "./source-model";
 import { folderSchema, reference, type NoteSummary } from "../shared/notes";
+import type { SourceSummary, Transformation } from "../shared/sources";
 
 const formats: { kind: Format; label: string; icon: string }[] = [
   { kind: "heading", label: "Heading", icon: "Heading2" },
@@ -21,6 +24,9 @@ const formats: { kind: Format; label: string; icon: string }[] = [
 const noteId = (item: NoteSummary) => item.id;
 export function NotebookView({
   model,
+  sources,
+  ask,
+  transform,
   theme,
   compact,
   workspaceId,
@@ -28,6 +34,13 @@ export function NotebookView({
   visible = true,
 }: {
   model: NotebookModel;
+  sources: SourceModel;
+  ask(sourceIds: string[], question: string): Promise<string>;
+  transform(
+    source: SourceSummary,
+    transformation: Transformation,
+    instruction?: string,
+  ): Promise<string>;
   theme: PluginTheme;
   compact: boolean;
   workspaceId: string;
@@ -37,6 +50,11 @@ export function NotebookView({
   const state = useSyncExternalStore(model.subscribe, model.getSnapshot);
   const s = useMemo(() => styles(theme), [theme]);
   const [pane, setPane] = useState<"folders" | "list" | "editor">("list");
+  const [section, setSection] = useState<"notes" | "sources">("notes");
+  const sourceCount = useSyncExternalStore(
+    sources.subscribe,
+    sources.getSnapshot,
+  ).snapshot.sources.filter((x) => !x.deletedAt).length;
   const [folder, setFolder] = useState("@all");
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -75,6 +93,9 @@ export function NotebookView({
   useEffect(() => {
     void model.load();
   }, [model]);
+  useEffect(() => {
+    void sources.load();
+  }, [sources]);
   useEffect(() => {
     if (pane === "list" && focusSearch) {
       searchInput.current?.focus();
@@ -135,6 +156,7 @@ export function NotebookView({
     }
   }
   function open(id: string) {
+    setSection("notes");
     setSelected(id);
     setPane("editor");
     setEditing(true);
@@ -143,6 +165,7 @@ export function NotebookView({
     void model.open(id);
   }
   function newNote() {
+    setSection("notes");
     void perform(async () => {
       const id = await model.create(folder.startsWith("@") ? "" : folder);
       open(id);
@@ -237,6 +260,7 @@ export function NotebookView({
     }
   }
   function chooseFolder(value: string) {
+    setSection("notes");
     setFolder(value);
     setSelected(null);
     setPane("list");
@@ -263,14 +287,14 @@ export function NotebookView({
                   {...button}
                   label="All notes"
                   icon="Layers"
-                  selected={folder === "@all"}
+                  selected={section === "notes" && folder === "@all"}
                   onPress={() => chooseFolder("@all")}
                 />
                 <Button
                   {...button}
                   label="Notes"
                   icon="NotebookPen"
-                  selected={folder === ""}
+                  selected={section === "notes" && folder === ""}
                   onPress={() => chooseFolder("")}
                 />
               </View>
@@ -282,7 +306,7 @@ export function NotebookView({
                     key={name}
                     label={name}
                     icon="Folder"
-                    selected={folder === name}
+                    selected={section === "notes" && folder === name}
                     onPress={() => chooseFolder(name)}
                   />
                 ))}
@@ -297,13 +321,40 @@ export function NotebookView({
                 {...button}
                 label="Recently deleted"
                 icon="Trash2"
-                selected={trash}
+                selected={section === "notes" && trash}
                 onPress={() => chooseFolder("@trash")}
               />
+              <View style={{ gap: 4 }}>
+                <Text style={s.muted}>Research</Text>
+                <Button
+                  {...button}
+                  label={sourceCount ? `Sources (${sourceCount})` : "Sources"}
+                  icon="Library"
+                  selected={section === "sources"}
+                  onPress={() => {
+                    setSection("sources");
+                    setPane("list");
+                  }}
+                />
+              </View>
             </ScrollView>
           </View>
         )}
-        {(!compact || pane === "list") && (
+        {section === "sources" && (
+          <SourcesPanes
+            model={sources}
+            theme={theme}
+            s={s}
+            compact={compact}
+            pane={pane}
+            setPane={setPane}
+            workspaceId={workspaceId}
+            visible={visible}
+            ask={ask}
+            transform={transform}
+          />
+        )}
+        {section === "notes" && (!compact || pane === "list") && (
           <View style={compact ? s.fill : s.list}>
             <View style={s.toolbar}>
               {compact && (
@@ -411,7 +462,7 @@ export function NotebookView({
             )}
           </View>
         )}
-        {(!compact || pane === "editor") && (
+        {section === "notes" && (!compact || pane === "editor") && (
           <View style={s.fill}>
             <View style={s.toolbar}>
               <View style={s.row}>

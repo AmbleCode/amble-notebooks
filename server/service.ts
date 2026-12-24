@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { PluginHandlerContext } from "@amble/plugin/server";
 import type { NoteStore } from "./store";
+import { createSourceMethods } from "./source-service";
 import {
   summary,
   type Note,
@@ -48,7 +49,9 @@ export function createService(store: NoteStore, now = () => new Date().toISOStri
     if (!note) throw new Error("NOTEBOOKS_NOT_FOUND: This note is unavailable.");
     return note;
   };
+  const sources = createSourceMethods({ run, authorize, store, now });
   return {
+    ...sources,
     snapshot(w: Scope, c: PluginHandlerContext, includeTrash = false): Promise<Snapshot> {
       return run(w, c, async (p) => ({
         notes: (await store.read(w.workspaceId, p))

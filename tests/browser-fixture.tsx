@@ -3,7 +3,18 @@ import { useWindowDimensions } from "react-native";
 import { lightTheme, darkTheme } from "../../../packages/app/src/styles/theme";
 import { NotebookView } from "../client/view";
 import { createModel } from "../client/model";
+import { createSourceModel } from "../client/source-model";
+import { deliverPrompt, deliveryNotice } from "../client/delivery";
+import { copyText } from "@amble/plugin/client/react-native";
 import { summary, type Note } from "../shared/notes";
+import { askPrompt, transformationPrompt } from "../shared/sources";
+import {
+  insightSummary,
+  previewOf,
+  sourceSummary,
+  type Insight,
+  type Source,
+} from "../shared/sources";
 
 const params = new URLSearchParams(location.search);
 const theme = params.get("theme") === "dark" ? darkTheme : lightTheme;
@@ -118,17 +129,125 @@ const model = createModel({
     return null;
   },
 });
+function makeSource(fields: Omit<Source, "length" | "preview">): Source {
+  const { text, ...rest } = fields;
+  return { ...rest, text, length: text.length, preview: previewOf(text) };
+}
+function makeInsight(fields: Omit<Insight, "length" | "preview">): Insight {
+  const { markdown, ...rest } = fields;
+  return { ...rest, markdown, length: markdown.length, preview: previewOf(markdown) };
+}
+const sources: Source[] = [
+  makeSource({
+    id: "5b3c1a3e-9a4d-4b43-8f5e-0a9a7d3f6c01",
+    title: "Coastal erosion study",
+    kind: "url",
+    origin: "https://example.com/erosion",
+    context: "full",
+    deletedAt: null,
+    createdAt: stamp,
+    updatedAt: stamp,
+    revision: 1,
+    text: "Erosion along the northern coast accelerated after 2015.\n\nThe study compares shoreline surveys from 2010 and 2024.",
+  }),
+  makeSource({
+    id: "7d2f6f0e-3c1b-4f70-9a44-2a0f9e5b8d02",
+    title: "Interview notes",
+    kind: "text",
+    origin: "",
+    context: "off",
+    deletedAt: null,
+    createdAt: stamp,
+    updatedAt: new Date(Date.now() - 86400000).toISOString(),
+    revision: 1,
+    text: "Private interview transcript used only when named.",
+  }),
+];
+const insights: Insight[] = [
+  makeInsight({
+    id: "9a1e2b3c-4d5f-4a6b-8c7d-1e2f3a4b5c03",
+    sourceId: sources[0]!.id,
+    title: "Summary",
+    transformation: "summary",
+    createdAt: stamp,
+    revision: 1,
+    markdown: "Erosion **accelerated** after 2015, according to two surveys.",
+  }),
+];
+const sourceModel = createSourceModel({
+  snapshot: async () => ({
+    sources: params.get("state") === "empty" ? [] : sources.map(sourceSummary),
+    insights: params.get("state") === "empty" ? [] : insights.map(insightSummary),
+  }),
+  read: async (id) => ({ ...sources.find((x) => x.id === id)! }),
+  readInsight: async (id) => ({ ...insights.find((x) => x.id === id)! }),
+  add: async (input) => {
+    const next = {
+      ...sources[0]!,
+      ...input,
+      id: `3be36a97-8f5d-45de-b6db-${String(++sequence).padStart(12, "0")}`,
+    };
+    sources.push(next);
+    return sourceSummary(next);
+  },
+  save: async (x) => ({
+    ...sourceSummary(sources.find((s) => s.id === x.id)!),
+    ...x,
+    revision: x.revision + 1,
+  }),
+  trash: async (x) => ({
+    ...sourceSummary(sources.find((s) => s.id === x.id)!),
+    deletedAt: stamp,
+    revision: x.revision + 1,
+  }),
+  restore: async (x) => ({
+    ...sourceSummary(sources.find((s) => s.id === x.id)!),
+    revision: x.revision + 1,
+  }),
+  deleteInsight: async () => null,
+});
 const search = async (query: string) =>
   notes
     .filter(
       (n) => !n.deletedAt && `${n.title} ${n.markdown}`.toLowerCase().includes(query.toLowerCase()),
     )
     .map(summary);
+const calls: unknown[] = [];
+(window as unknown as { __calls: unknown[] }).__calls = calls;
+// A chat composer is reachable unless the page opens with ?composer=none; it records what it is given.
+const composers =
+  new URLSearchParams(location.search).get("composer") === "none"
+    ? []
+    : [
+        {
+          insertText: (text: string) => calls.push({ kind: "insert", text }),
+          focus: async () => undefined,
+        },
+      ];
+const deliver = (prompt: string) => deliverPrompt(prompt, composers, copyText);
 function Fixture() {
   const { width } = useWindowDimensions();
   return (
     <NotebookView
       model={model}
+      sources={sourceModel}
+      ask={async (ids, question) => {
+        const chosen = sourceModel.getSnapshot().snapshot.sources.filter((x) => ids.includes(x.id));
+        calls.push({ kind: "ask", ids, question });
+        return deliveryNotice(await deliver(askPrompt({ sources: chosen, question })), "Question");
+      }}
+      transform={async (source, transformation, instruction) => {
+        calls.push({
+          kind: "transform",
+          id: source.id,
+          transformation: transformation.id,
+          instruction,
+        });
+        return deliveryNotice(
+          await deliver(transformationPrompt({ source, transformation, instruction })),
+          `"${transformation.title}" request`,
+        );
+      }}
       workspaceId="fixture-workspace"
       theme={theme}
       compact={width < 1000}
