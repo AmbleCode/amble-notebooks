@@ -1,8 +1,7 @@
 # Contributing to Amble Notebooks
 
-Thank you for helping. Amble Notebooks is maintained by the Amble team. Its source of truth is the
-Amble repository (`AmbleCode/Amble`); this repository is published from it with each release,
-so changes accepted here are carried into the Amble repository and released from there.
+Thank you for helping. Amble Notebooks is maintained by the Amble team. This repository is its
+only source: changes accepted here are released from here with the repository's Release workflow.
 
 ## Before you start
 
