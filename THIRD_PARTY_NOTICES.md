@@ -1,6 +1,6 @@
 # Amble Notebooks third-party notices
 
-Amble Notebooks is licensed under Apache-2.0. Its note model, storage, editor toolbar and layouts are original Amble code.
+Amble Notebooks is licensed under Apache-2.0. Its note model, storage, editor toolbar and layouts are original Amble code, and so are its sources, insights, transformations and agent tools.
 
 ## Reused building blocks
 
@@ -23,3 +23,7 @@ Host peer dependencies: @amble/plugin 0.11.2 (Apache-2.0; LICENSE-APACHE-2.0), R
 - markdown-it was evaluated but not included: its CLI dependency closure contains a Python-2.0-licensed argparse release, outside this task's explicit licence allowlist.
 
 No GPL, AGPL or SSPL source was copied or linked. Joplin and Notesnook were not used as implementation sources. iOS Notes is a behavioral layout reference, not copied code or assets.
+
+## Idea and interface source for Sources, November 2026
+
+- [Open Notebook](https://github.com/lfnovo/open-notebook) (lfnovo/open-notebook) - MIT, Copyright (c) Luis Novo. Source of the product idea and interaction model for the Sources section: notebooks of sources, a per-source context level (off, summary, full), transformations that save insights, and answers that cite the sources they used. **No source code, prompts, assets, translations or styling were copied.** The implementation is original TypeScript on Amble's agents and plugin API; Open Notebook's Python service, SurrealDB storage, Docker setup and podcast generation are not used. The upstream licence is MIT, so no licence text needs to ship with the add-on; the credit is recorded here as the named source for this feature.

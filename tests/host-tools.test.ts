@@ -89,6 +89,71 @@ test("the existing owner permission gate denies note reads and writes before dis
   }
   expect(f.dispatch).not.toHaveBeenCalled();
 });
+test("standard agents discover all source tools through list_extensions and can call each one", async () => {
+  const f = setup();
+  const list = f.tools.get("list_extensions")!.handler;
+  // The host lists ten actions per page for one extension, so the second page holds the rest.
+  const text = JSON.stringify([
+    await list({ extensionId: "amble-notebooks" }, {}),
+    await list({ extensionId: "amble-notebooks", offset: 10 }, {}),
+  ]);
+  expect(text).toContain('"generation":"one"');
+  for (const action of [
+    "list_sources",
+    "search_sources",
+    "read_source",
+    "add_source",
+    "save_insight",
+    "list_insights",
+    "read_insight",
+    "read_note",
+  ])
+    expect(text).toContain(action);
+  expect(text).not.toContain("notebooks.source.trash");
+  const invoke = f.tools.get("call_extension")!.handler;
+  const id = "bca3ea86-6c9b-431e-a31e-01495c248453";
+  for (const [action, args] of [
+    ["list_sources", {}],
+    ["search_sources", { query: "report" }],
+    ["list_insights", {}],
+    ["read_insight", { id }],
+  ] as const) {
+    const result = await invoke({ ...f.call, action, arguments: args }, {});
+    expect(result.isError, action).not.toBe(true);
+  }
+});
+test("source tools run bound to the caller's scope and panel-only source operations stay private", async () => {
+  const f = setup();
+  const invoke = f.tools.get("call_extension")!.handler;
+  const id = "bca3ea86-6c9b-431e-a31e-01495c248453";
+  expect(
+    (await invoke({ ...f.call, action: "read_source", arguments: { id } }, {})).isError,
+  ).not.toBe(true);
+  expect(f.dispatch).toHaveBeenCalledWith(
+    "amble-notebooks",
+    "read_source",
+    expect.objectContaining({ projectId: "p", workspaceId: "w", id }),
+  );
+  f.dispatch.mockClear();
+  const spoofed = await invoke(
+    { ...f.call, action: "read_source", arguments: { id, workspaceId: "other", projectId: "x" } },
+    {},
+  );
+  expect(spoofed.isError).toBe(true);
+  expect(f.dispatch).not.toHaveBeenCalled();
+  for (const action of [
+    "notebooks.sources",
+    "notebooks.source.read",
+    "notebooks.insight.read",
+    "notebooks.source.save",
+    "notebooks.source.trash",
+    "notebooks.source.restore",
+    "notebooks.insight.delete",
+    "notebooks.source.attachments",
+  ])
+    expect((await invoke({ ...f.call, action, arguments: { id } }, {})).isError).toBe(true);
+  expect(f.dispatch).not.toHaveBeenCalled();
+});
 test("disabled, stale-generation and private deletion calls cannot invoke note handlers", async () => {
   const f = setup();
   const invoke = f.tools.get("call_extension")!.handler;

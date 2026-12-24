@@ -93,13 +93,20 @@ describe("note schema", () => {
 });
 
 describe("RPC contracts", () => {
-  it("expose exactly read, search, list, create and append to agents", () => {
+  it("expose exactly the note and source tools to agents", () => {
     expect(a.agentOperations.map((rpc) => rpc.name)).toEqual([
       "list_notes",
       "search_notes",
       "read_note",
       "create_note",
       "append_note",
+      "list_sources",
+      "search_sources",
+      "read_source",
+      "add_source",
+      "save_insight",
+      "list_insights",
+      "read_insight",
     ]);
     for (const rpc of a.agentOperations) {
       expect(rpc.agent?.title).toBeTruthy();

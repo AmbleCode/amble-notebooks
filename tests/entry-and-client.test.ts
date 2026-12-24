@@ -46,6 +46,21 @@ describe("server entry", () => {
       a.restoreNote,
       a.addFolder,
       a.noteAttachments.search,
+      a.listSources,
+      a.searchSources,
+      a.readSource,
+      a.addSource,
+      a.saveInsight,
+      a.listInsights,
+      a.readInsight,
+      a.sourcesSnapshot,
+      a.readSourcePanel,
+      a.readInsightPanel,
+      a.saveSource,
+      a.trashSource,
+      a.restoreSource,
+      a.deleteInsight,
+      a.sourceAttachments.search,
     ].map((r) => r.name);
     expect([...handlers.keys()].sort()).toEqual(expected.sort());
     await dispose();
